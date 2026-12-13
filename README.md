@@ -1,6 +1,6 @@
 # Portfolio template
 
-![portfolio-template](preview/portfolio-template.jpg)
+![Portfolio by Alessio Lavigna](preview/portfolio-v2.jpg)
 
 A minimal portfolio for visual designers: projects on a cylindrical WebGL carousel, a project page that opens with a circle from the click, an ink bleed cursor, an ink bleed intro, a full-screen mobile menu, an About page and legal pages. Plain HTML, CSS and JavaScript — no frameworks, no libraries, no build step.
 
