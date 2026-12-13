@@ -5,7 +5,7 @@ You were asked to build the user's portfolio from this template.
 ## Requirements
 1. Plain HTML, CSS and JavaScript. Do not add frameworks or libraries, and do not add 3D scenes.
 2. The template contains no personal information. Fill it only with the user's own name, contacts, texts and images. Never invent facts about the user; ask when something is missing.
-3. **Credit is required by the author's request:** keep the footer link "Template by Alessio Lavigna" and the "Credits" line in the legal pages, both with a direct link to https://alessiolavigna.com. Do not remove or hide them. Keep the license headers.
+3. **Credit is required by the author's request:** keep the "Credits" line in the legal pages (Privacy and Impressum) with a direct link to https://alessiolavigna.com. Do not remove or hide it. Do not add the credit to the home page or other pages. Keep the license headers.
 
 ## Steps
 1. Ask the user for: name, email, city, social links, and for each project the images (one photo/mockup and one flat artwork) plus a short description.

@@ -11,7 +11,7 @@ html.pl .preloader{display:block}
 .pl-ch{display:grid;transform:translateY(115%);will-change:transform}
 .pl-ch>span{grid-area:1/1}
 /* l'inchiostro è applicato a tutta la parola, così le lettere vicine si fondono tra loro */
-.preloader__word{filter:url(#pl-ink)}
+.pl-w{display:flex;filter:url(#pl-ink)}
 .pl-i{display:none}
 /* durante il preloader: intestazione e piè di pagina nascosti, poi entrano dal basso */
 html.pl :is(header>div:first-child,header>a,.disciplines a,footer>div){opacity:0;transform:translateY(8px)}
@@ -23,3 +23,12 @@ html.pl.pl-reveal .disciplines a:nth-child(2){transition-delay:.06s}
 html.pl.pl-reveal .disciplines a:nth-child(3){transition-delay:.12s}
 html.pl.pl-reveal header>a{transition-delay:.18s}
 html.pl.pl-reveal :is(footer>div,nav){transition-delay:.24s}
+
+/* Phones: first word at the top, second at the bottom, large and bleeding off the edges */
+@media(max-width:700px) and (orientation:portrait){
+ .preloader__stage{align-items:stretch;justify-content:stretch;overflow:hidden}
+ .preloader__word{flex-direction:column;justify-content:space-between;width:100%;padding:3svh 0;font-size:37vw;line-height:1}
+ .preloader__word .pl-sp{display:none}
+ .pl-w:first-child{align-self:flex-start;margin-left:-3vw}
+ .pl-w:last-child{align-self:flex-end;margin-right:calc(-6vw + 15px);font-size:.96em}
+}

@@ -14,14 +14,17 @@
 
   const word = pre.querySelector('.preloader__word');
   const chars = [];
+  // One box per word: on phones the first word goes to the top, the second to the bottom.
+  let group = null;
   for (const c of NAME) {
-    if (c === ' ') { word.insertAdjacentHTML('beforeend', '<span class="pl-sp"></span>'); continue; }
+    if (c === ' ') { word.insertAdjacentHTML('beforeend', '<span class="pl-sp"></span>'); group = null; continue; }
+    if (!group) { group = document.createElement('span'); group.className = 'pl-w'; word.append(group); }
     const m = document.createElement('span');
     m.className = 'pl-m';
     m.innerHTML = '<span class="pl-ch"><span class="pl-s"></span><span class="pl-i" aria-hidden="true"></span></span>';
     m.querySelector('.pl-s').textContent = c;
     m.querySelector('.pl-i').textContent = c;
-    word.append(m);
+    group.append(m);
     chars.push(m.firstChild);
   }
 

@@ -21,4 +21,4 @@ Optional: `python3 tools/build-php.py` writes a PHP version to `build/` (shared 
 
 ## Credit
 
-MIT licensed. The template was made by **Alessio Lavigna** — please keep the "Template by Alessio Lavigna" link in the footer and the Credits line in the legal pages, with the direct link to https://alessiolavigna.com.
+MIT licensed. The template was made by **Alessio Lavigna** — please keep the Credits line in the legal pages (Privacy and Impressum), with the direct link to https://alessiolavigna.com.
