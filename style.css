@@ -1,0 +1,98 @@
+/* Portfolio template by Alessio Lavigna (https://alessiolavigna.com) — MIT */
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#777;font:400 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;overflow:hidden}
+button,a{font:inherit;color:inherit}a{text-decoration:none}a:hover{text-decoration:underline}
+header,footer{position:fixed;left:1.59vw;right:1.59vw;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
+header{top:1.32vh}footer{bottom:2vh}header div:first-child span{margin-left:.9em}
+.disciplines{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:1.2em;white-space:nowrap}.disciplines strong{font-weight:400;color:#111}.disciplines span{position:relative}
+main{position:absolute;inset:16% 0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}main.drag{cursor:grabbing}
+#scene{position:absolute;inset:0;isolation:isolate}
+.card{display:block;position:absolute;left:50%;top:50%;padding:0;border:0;background:#eee;overflow:hidden;cursor:inherit;backface-visibility:hidden}
+.card img{display:block;pointer-events:none}.mock{width:100%;height:100%;object-fit:cover}.card:after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .32s}.card{container-type:size}
+.reveal {
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:50%;
+  width:min(80cqw,calc(70cqh * var(--paper-ratio, .707)));
+  aspect-ratio:var(--paper-ratio,.707);
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  clip-path:inset(50%);
+  transition:clip-path .533333s cubic-bezier(.45,0,.2,1);
+}
+.poster {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:scale(1.1);
+  transition:transform .533333s cubic-bezier(.45,0,.2,1);
+}
+.card.active:after{opacity:.58}
+.card.active .reveal{clip-path:inset(0%)}
+.card.active .poster{transform:scale(1)}
+.corners{position:fixed;inset:16% 1.59%;pointer-events:none}.corners i{position:absolute;width:10px;height:10px;border:solid #888;border-width:1px 0 0 1px}.corners i:nth-child(2){right:0;transform:rotate(90deg)}.corners i:nth-child(3){bottom:0;transform:rotate(-90deg)}.corners i:last-child{bottom:0;right:0;transform:rotate(180deg)}
+nav{position:fixed;bottom:1.45vh;left:50%;transform:translateX(-50%);display:flex}nav button,#menu{padding:0;background:none;border:0;cursor:pointer}nav button{width:1.32vw;height:24px;display:grid;place-items:center}nav button::after {
+  content: "";
+  --indicator-diameter: 8px;
+  width: 4px;
+  height: var(--indicator-diameter);
+  border-radius: 999px;
+  background: #dadada;
+  transition: width 240ms ease, height 240ms ease, background-color 240ms ease;
+}
+#menu,aside{display:none}
+@media(max-width:700px) and (orientation:portrait){
+header,footer,.corners{display:none}main{inset:0;mask-image:linear-gradient(transparent,#000 20%,#000 75%,transparent)}#scene{top:6%}
+nav{bottom:auto;left:auto;right:1.5%;top:53%;transform:translateY(-50%);flex-direction:column}nav button{width:22px;height:20px}nav button::after{width:var(--indicator-diameter);height:4px}
+#menu{display:block;position:fixed;z-index:4;right:4.5%;top:2%;font-size:16px;color:#111}aside:not([hidden]){display:block;position:fixed;z-index:3;right:3%;top:7%;padding:20px;background:white;color:#111;font-size:16px;line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){.card:after,.poster,.reveal,nav button::after{transition:none}}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+#scene.gpu canvas{display:block}
+#scene.gpu .card{opacity:0}
+
+@media(max-height:490px) and (orientation:landscape){header .disciplines{display:none}}
+
+nav{z-index:3;touch-action:none;user-select:none;cursor:grab}
+nav button{cursor:inherit}
+nav.scrubbing{cursor:grabbing}
+nav button:hover::after{background:#777}
+nav button[aria-current="true"]::after {
+  width: var(--indicator-diameter);
+  height: var(--indicator-diameter);
+  background: #111;
+}
+
+/* Passaggio tra pagine: la nuova pagina compare dentro un cerchio (vedi page-transition.js) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+
+/* Menu mobile a tutto schermo (stessi colori di About e dettaglio) */
+@media(max-width:700px) and (orientation:portrait){
+#panel:not([hidden]){position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;padding:0 7vw;background:#e6e6e6;color:#777;font-size:16px;line-height:1.35;overflow:auto;-webkit-overflow-scrolling:touch}
+#panel a{display:block;padding:0;text-decoration:none}
+.mnav-top{position:relative;flex:none;display:flex;align-items:center;justify-content:flex-end;height:84px;margin:0 -7vw;padding:0 7vw;overflow:hidden;border-bottom:1px solid rgb(0 0 0 / .12)}
+/* Nome come sfondo della barra: maiuscole alte quanto la barra +10%, centrate in altezza,
+   tagliate dai bordi, grigio appena più scuro del fondo; due copie scorrono all'infinito */
+.mnav-name{position:absolute;left:0;top:50%;display:flex;width:max-content;font-size:130px;font-weight:500;line-height:.72;letter-spacing:-.075em;white-space:nowrap;color:#d9d9d9;pointer-events:none;user-select:none;transform:translate(0,-50%);animation:mnav-marquee 16s linear infinite;will-change:transform}
+/* Ink bleed fisso (variante D, in scala con i 130 px): lettere gonfie e fuse */
+.mnav-name span{padding-right:.35em;filter:url(#mnav-ink)}
+@keyframes mnav-marquee{to{transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){.mnav-name{animation:none}}
+.mnav-close{position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;margin-right:-8px;padding:0;border:0;background:none;cursor:pointer}
+.mnav-close img{display:block;width:42px;height:42px}
+#panel section{margin:0 -7vw;padding:26px 7vw 28px;border-bottom:1px solid rgb(0 0 0 / .12)}
+.mnav-label{margin:0 0 14px;font-size:13px;color:#999}
+#panel .mnav-big{font-size:46px;line-height:1.12;letter-spacing:-.04em;color:#777}
+#panel .mnav-big[aria-current]{color:#111}
+#panel .mnav-mail{font-size:20px;color:#111}
+.mnav-meta{margin:12px 0 0;font-size:14px;color:#999}
+#panel .mnav-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:20px;color:#111}
+.mnav-foot{display:flex;gap:22px;align-items:center;margin-top:auto;padding:22px 0 calc(24px + env(safe-area-inset-bottom));font-size:14px;color:#999}
+#panel .mnav-foot a{color:#999}
+.mnav-foot span{margin-left:auto}
+}

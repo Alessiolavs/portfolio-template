@@ -1,0 +1,148 @@
+/* Portfolio template by Alessio Lavigna (https://alessiolavigna.com) — MIT */
+.disciplines{gap:16px}.disciplines a[aria-current],#panel a[aria-current]{color:#010101}
+#panel a{display:block;padding:4px 0}
+.details,.about{user-select:auto;cursor:default;outline:0}
+.details {
+  --detail-top: 13.34vh;
+  --detail-bottom: 13.34vh;
+  --detail-side: 1.59vw;
+  --detail-width: calc(100vw - 2 * var(--detail-side));
+  --detail-height: calc(100vh - var(--detail-top) - var(--detail-bottom));
+  --description-width: calc(var(--detail-width) * .265);
+  --pair-max: calc(var(--detail-width) * .655);
+  --pair-gap: 6px;
+  --poster-width: min(calc(var(--detail-height) * 565 / 800), calc(var(--pair-max) * .85 - var(--pair-gap)));
+  --mockup-max: calc((var(--pair-max) - var(--pair-gap)) * .44);
+  position: absolute;
+  inset: var(--detail-top) var(--detail-side) var(--detail-bottom);
+  display: grid;
+  grid-template-columns: min(var(--pair-max), calc(var(--mockup-max) + var(--pair-gap) + var(--poster-width))) var(--description-width);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2.8%;
+  overflow: clip;
+  touch-action: auto;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--poster-width);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--pair-gap);
+  min-height: 0;
+}
+.mockup{position:relative;min-width:0;min-height:0}
+.pair img{display:block;width:100%;height:100%;min-width:0;object-fit:cover}
+.pair #flat{object-fit:contain}
+.description{position:relative;display:flex;flex-direction:column;gap:1.3em;line-height:1.35}.description p{margin:0;text-wrap:pretty}.description span{margin-top:auto}.back{float:inline-start;display:flex;width:3.3em;height:2lh;align-items:center}
+.back img{display:block;width:42px;height:42px;flex:none}
+@media(max-height:490px) and (orientation:landscape){
+ .details {
+   --detail-top: 44px;
+   --detail-bottom: 38px;
+   --description-width: max(calc(var(--detail-width) * .35), min(17rem, calc(var(--detail-width) * .46)));
+   --pair-max: calc(var(--detail-width) * .972 - var(--description-width));
+ }
+ .description{gap:.65em}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .details,.about{mask-image:none}
+ .details{position:relative;inset:auto;display:block;height:100svh;padding:10vh 7vw 70px 4vw;overflow:auto}.pair{display:flex;flex-direction:column}.pair img{height:auto}.description{padding-top:18px}
+}
+
+
+
+/* Dettaglio aperto sopra la home: home → bianco 100% → ombra scura → contenuto */
+.project-overlay {
+  --overlay-white: rgb(255 255 255);
+  --overlay-shade: rgb(0 0 0 / .1);
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity .42s cubic-bezier(.45,0,.2,1);
+}
+.project-overlay[hidden]{display:none}
+.project-overlay.visible{opacity:1}
+.project-overlay::before,.project-overlay::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.project-overlay::before{background:var(--overlay-white)}
+.project-overlay::after{background:var(--overlay-shade)}
+.project-overlay .details,.project-overlay nav{z-index:1}
+/* Ingresso: il poster vola dal carosello, mockup e testo entrano dai lati */
+.project-overlay .mockup{opacity:0;transform:translateX(-28px);transition:opacity .5s .16s,transform .65s .16s cubic-bezier(.2,.7,.2,1)}
+.project-overlay .description>*{opacity:0;transform:translateX(28px);transition:opacity .5s .24s,transform .65s .24s cubic-bezier(.2,.7,.2,1)}
+.project-overlay.visible .mockup,.project-overlay.visible .description>*{opacity:1;transform:none}
+.project-overlay.flying #flat{visibility:hidden}
+/* Apertura a cerchio: niente dissolvenza né ingressi laterali, il cerchio rivela il dettaglio fermo */
+.project-overlay.static-enter,.project-overlay.static-enter .mockup,.project-overlay.static-enter .description>*{transition:none}
+.project-overlay.static-enter .mockup,.project-overlay.static-enter .description>*{opacity:1;transform:none}
+/* Chiusura: copia del poster che torna alla card dentro il cerchio che si stringe */
+.poster-close{position:absolute;z-index:2;margin:0;object-fit:contain;pointer-events:none}
+.poster-flight{position:fixed;z-index:7;margin:0;object-fit:contain;transform-origin:0 0;pointer-events:none;will-change:transform}
+/* Nel dettaglio niente nome, menu, email, social e pagine legali: l'overlay li copre */
+body:is([data-view="project"],[data-view="legal"],[data-view="about"],[data-view="resources"]) :is(header,footer,#menu,#panel){display:none}
+@media(prefers-reduced-motion:reduce){.project-overlay,.project-overlay .mockup,.project-overlay .description>*{transition:none}}
+
+/* Mobile: il primo paragrafo (con la X) va sopra le immagini, l'etichetta resta in fondo */
+@media(max-width:700px) and (orientation:portrait){
+ .details{display:flex;flex-direction:column}
+ .details>*,.details .description>*{flex:none}
+ .details .description{display:contents}
+ .details .description p{order:-1;margin-bottom:18px}
+ .details .description span{margin-top:18px}
+ .pair #flat{order:-1}
+}
+
+/* About: stesso fondo del dettaglio, bianco al 100% con velo nero al 10% (#e6e6e6) */
+body[data-view="about"]{background:#e6e6e6}
+
+/* Pagine legali (Privacy, Impressum): stesso fondo di About e dettaglio, testo in colonna scorrevole */
+body[data-view="legal"]{background:#e6e6e6}
+.legal{inset:0;overflow:auto;cursor:default;user-select:auto;touch-action:auto;outline:0;-webkit-mask-image:linear-gradient(transparent,#000 12vh,#000 86vh,transparent);mask-image:linear-gradient(transparent,#000 12vh,#000 86vh,transparent)}
+.legal article{width:min(560px,90vw);margin:0 1.59vw 0 auto;padding:16vh 0 18vh;color:#777;line-height:1.35}
+.legal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 .3em}
+.legal h1{margin:0;font:inherit;font-size:24px;color:#111}
+.legal .back{float:none;width:42px;height:42px;flex:none}
+.legal h2{margin:2.2em 0 .5em;font:inherit;color:#111}
+.legal p,.legal ul{margin:0 0 .8em}
+.legal ul{padding-left:1.1em}
+.legal a{color:#333;text-decoration:none}
+.legal a:hover,footer a:hover{text-decoration:none}
+.legal-date{color:#999}
+footer a[aria-current]{color:#010101}
+@media(max-width:700px) and (orientation:portrait){.legal article{margin-right:auto;margin-left:auto}}
+@media(max-width:700px) and (orientation:portrait){.legal article{padding:12vh 0 12vh}}
+
+/* Resources: lista a indice con anteprima e "Copia prompt" */
+body[data-view="resources"]{background:#e6e6e6}
+/* Fascia alta: "resources" enorme, tagliato dalla fascia, grigio chiarissimo, scorre all'infinito con ink bleed */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* La frase introduttiva usa la stessa griglia delle righe e parte dalla 4ª colonna (descrizioni),
+   con la larghezza di prima (26,5% dello spazio utile) */
+/* Stesso grigio del titolo "resources" */
+/* Desktop: un'unica anteprima condivisa (200 × 126 px) che segue il mouse con inerzia, davanti ai testi.
+   Si apre, cambia e si chiude con una maschera rettangolare dal centro (vedi resources.js). */
+/* Anteprime: registrazioni reali degli effetti (video brevi in loop, muti) e una cattura della home.
+   Fondo scuro per staccarsi dalla pagina chiara. */
+.pv{position:relative;width:100%;height:100%;overflow:hidden;background:#141414}
+.pv img,.pv video{display:block;width:100%;height:100%;object-fit:cover}
+.pv-home::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.3)}
+@media(prefers-reduced-motion:reduce){.pv *{animation:none!important}}
+/* Desktop: i contenitori della fisarmonica non esistono, gli elementi restano nella griglia */
+/* Mobile: ogni risorsa è una scheda a tutto schermo, come una storia. Lo scroll si ferma su
+   ogni scheda e si anima solo quella visibile. */
+@media(max-width:700px) and (orientation:portrait){
+}
+
+/* X di chiusura: area cliccabile più ampia del disegno (40 px per lato, come il raggio di aggancio del cursore).
+   In About serve perché attorno alla X c'è l'iframe del ritratto, che altrimenti riceve i clic. */
+.back{position:relative}
+.back::after{content:"";position:absolute;inset:-40px;pointer-events:auto}
+
+/* Mobile, pagina di dettaglio: i pallini indicano lo scorrimento della pagina, non si cliccano */
+@media(max-width:700px) and (orientation:portrait){
+ .project-overlay nav,body[data-view="project"] nav{pointer-events:none}
+}
+
+/* About: same layout as a project page, with a single image */
+.about-detail{grid-template-columns:var(--poster-width) var(--description-width)}
+.about-detail .pair{grid-template-columns:var(--poster-width)}
+.about-detail .pair img{object-fit:cover}
