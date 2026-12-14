@@ -216,8 +216,15 @@ function frame(now) {
     const half = lengths[i]/2;
     const ribbonStart=direction*delta-half, ribbonEnd=direction*delta+half;
     if(!fallback){
+      // Visible stretch of the ribbon. With few cards the ring is shorter than what the
+      // camera sees, so a card can be in view twice: draw every copy that falls inside,
+      // instead of making it jump from one edge to the other.
       const limit=radius*Math.acos(radius/(radius+perspective));
-      if(ribbonEnd>-limit && ribbonStart<limit) faces.push({card,angle,ribbonStart,ribbonEnd});
+      const copies=Math.ceil((limit+half)/circumference)+1;
+      for(let k=-copies;k<=copies;k++){
+        const d=direction*(delta+k*circumference);
+        if(d+half>-limit && d-half<limit) faces.push({card,angle:d/radius,ribbonStart:d-half,ribbonEnd:d+half});
+      }
       return;
     }
     const shift = motion ? Math.tanh(angle*.95)*7 : 0;
@@ -235,6 +242,7 @@ function frame(now) {
   });
   // Keep four screen pixels between projected edges, including through a drag.
   if(!fallback){
+    faces.sort((a,b)=>a.ribbonStart-b.ribbonStart);
     bounds.splice(0,bounds.length,...faces);
   } else {
   faces.sort((a,b)=>a.start-b.start);
