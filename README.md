@@ -21,6 +21,10 @@ A minimal portfolio for visual designers: projects on a cylindrical WebGL carous
 
 Optional: `python3 tools/build-php.py` writes a PHP version to `build/` (shared header/footer, minified files, `.htaccess`, `sitemap.xml`). Set your domain in the script first.
 
+## Font
+
+The default font is **TeX Gyre Heros**, an open-source Helvetica clone, included in `fonts/` with its licence (GUST Font License, free to use and embed on the web). No commercial font is used or shipped.
+
 ## Credit
 
 MIT licensed. The template was made by **Alessio Lavigna** — please keep the Credits line in the legal pages (Privacy and Impressum), with the direct link to https://alessiolavigna.com.

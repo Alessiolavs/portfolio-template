@@ -1,6 +1,10 @@
 /* Portfolio template by Alessio Lavigna (https://alessiolavigna.com) — MIT */
+/* Font: TeX Gyre Heros, an open-source Helvetica clone (GUST Font License, free for the web). */
+@font-face{font-family:"Heros";src:url(fonts/heros-regular.woff) format("woff");font-weight:100 599;font-style:normal;font-display:swap}
+@font-face{font-family:"Heros";src:url(fonts/heros-bold.woff) format("woff");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Heros";src:url(fonts/heros-italic.woff) format("woff");font-weight:100 599;font-style:italic;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:white;color:#777;font:400 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;overflow:hidden}
+body{margin:0;background:white;color:#777;font:400 16px/1.35 "Heros",Arial,sans-serif;letter-spacing:-.01em;overflow:hidden}
 button,a{font:inherit;color:inherit}a{text-decoration:none}a:hover{text-decoration:underline}
 header,footer{position:fixed;left:1.59vw;right:1.59vw;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
 header{top:1.32vh}footer{bottom:2vh}header div:first-child span{margin-left:.9em}

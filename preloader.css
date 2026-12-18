@@ -5,7 +5,7 @@
 html.pl .preloader{display:block}
 .preloader__bg{position:absolute;inset:0;background:#e6e6e6}
 .preloader__stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.preloader__word{margin:0;display:flex;font:700 min(11vw,170px)/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.1em;color:#111;white-space:nowrap}
+.preloader__word{margin:0;display:flex;font:700 min(11vw,170px)/1.35 "Heros",Arial,sans-serif;letter-spacing:-.1em;color:#111;white-space:nowrap}
 .pl-m{display:block;overflow:hidden;padding:0 .12em;margin:0 -.12em}
 .pl-sp{display:block;width:.28em}
 .pl-ch{display:grid;transform:translateY(115%);will-change:transform}

@@ -9,3 +9,6 @@
 
 ## 1.2.0 — 2026-12-14
 - Fix: with few projects the cards at the edges of the ring no longer pop in and out; the ring repeats the projects to fill the visible arc.
+
+## 1.3.0 — 2026-12-18
+- Font: open-source TeX Gyre Heros (GUST Font License) included, replaces the Helvetica Neue system font.
