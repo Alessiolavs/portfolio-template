@@ -15,3 +15,6 @@ You were asked to build the user's portfolio from this template.
 5. Replace `assets/images/about.webp` and the About text.
 6. Fill in the legal pages with the user's real data. Remind the user that legal texts depend on their country.
 7. Start a local server and ask the user to check the intro, the carousel, a project, About and the mobile menu.
+
+## Font
+The CSS uses the open-source font TeX Gyre Heros (GUST Font License). Copy the `fonts` folder too and keep it next to the CSS file. If the site has its own font, set it instead and skip the folder. Never replace it with a commercial font file.
